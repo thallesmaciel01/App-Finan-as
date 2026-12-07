@@ -1,0 +1,51 @@
+/* Tokens de cor. Verde = receitas/positivo, vermelho = despesas/negativo,
+   amarelo = pendências, cinza = neutro. Lima = destaque da marca. */
+:root {
+  --bg: #eceee9;
+  --card: #f8f9f6;
+  --card-2: #e3e7e0;
+  --chip: #ffffff;
+  --ink: #161816;
+  --ink-2: #3b3f3a;
+  --muted: #7c8279;
+  --line: #dde1da;
+  --sidebar: #161816;
+  --sidebar-ink: #c9cec6;
+  --accent: #d9f36b;
+  --accent-ink: #161816;
+  --pos: #18884a;
+  --pos-bg: #dcf3e4;
+  --neg: #cf3b3b;
+  --neg-bg: #fbe1e1;
+  --warn: #a86f00;
+  --warn-bg: #fdf0c8;
+  --neutral-bg: #e6e9e3;
+  --overlay: rgba(22, 24, 22, 0.42);
+  --sombra: 0 18px 50px rgba(22, 24, 22, 0.16);
+  color-scheme: light;
+}
+
+:root[data-theme="escuro"] {
+  --bg: #0e100e;
+  --card: #181b18;
+  --card-2: #222622;
+  --chip: #2b302b;
+  --ink: #eef1ea;
+  --ink-2: #c4c9c0;
+  --muted: #8d948a;
+  --line: #2b302b;
+  --sidebar: #050605;
+  --sidebar-ink: #a9afa6;
+  --accent: #d9f36b;
+  --accent-ink: #161816;
+  --pos: #4ad385;
+  --pos-bg: #173826;
+  --neg: #ff7070;
+  --neg-bg: #3d1c1c;
+  --warn: #f2c94c;
+  --warn-bg: #3a3014;
+  --neutral-bg: #262a26;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --sombra: 0 18px 50px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}

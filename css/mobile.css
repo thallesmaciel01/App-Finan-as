@@ -1,0 +1,134 @@
+/* Ajustes para iPhone e telas estreitas. No computador nada muda. */
+.nav-item .curto { display: none; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+html { -webkit-text-size-adjust: 100%; }
+* { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 820px) {
+  :root { --abas: 64px; }
+  body { overflow: auto; overscroll-behavior-y: none; }
+  .app {
+    display: block; height: auto; padding: 0;
+  }
+
+  /* Menu vira barra de abas embaixo */
+  .sidebar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    flex-direction: row; gap: 0; border-radius: 22px 22px 0 0;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    overflow: visible;
+  }
+  .sidebar .marca, .sidebar .espaco, .sidebar [data-tema] { display: none; }
+  .nav-item {
+    flex: 1; min-width: 0; flex-direction: column; gap: 3px;
+    padding: 8px 2px; border-radius: 14px; font-size: 10.5px; justify-content: center;
+  }
+  .nav-item:hover { background: none; color: var(--sidebar-ink); }
+  .nav-item.ativo, .nav-item.ativo:hover { background: var(--accent); color: var(--accent-ink); }
+  .nav-item svg { width: 22px; height: 22px; }
+  .nav-item span { display: none; }
+  .nav-item .curto { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .principal {
+    overflow: visible; padding: calc(env(safe-area-inset-top) + 14px) 14px calc(var(--abas) + env(safe-area-inset-bottom) + 24px);
+  }
+
+  /* Cabeçalho */
+  .cabecalho { flex-direction: column; align-items: stretch; gap: 12px; padding: 0 0 14px; }
+  .titulo-pagina { font-size: 25px; gap: 8px; }
+  .titulo-pagina .chip-titulo { width: 42px; height: 28px; }
+  .titulo-pagina .chip-titulo svg { width: 15px; height: 15px; }
+  .subtitulo { font-size: 13px; }
+  .acoes-cabecalho { flex-wrap: wrap; }
+  .acoes-cabecalho > .btn { flex: 1; }
+  .seletor-mes { flex: 1 1 100%; }
+  .seletor-mes select { flex: 1; min-width: 0; font-size: 16px; }
+
+  /* Grades em uma coluna */
+  .conteudo { gap: 12px; }
+  .grade { gap: 12px; }
+  .g-2, .g-3, .g-2-1 { grid-template-columns: minmax(0, 1fr); }
+  .g-4, .grade.g-3[style] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [style*="grid-column: span 2"].card { grid-column: auto !important; }
+
+  .card { border-radius: 22px; padding: 16px; }
+  .card-titulo { flex-wrap: wrap; }
+  .card-titulo h2 { font-size: 17px; }
+  .kpi .valor { font-size: 19px; }
+  .kpi.grande .valor { font-size: 30px; }
+  .g-4 .kpi .valor, .grade.g-3[style] .kpi .valor { font-size: 17px; }
+  .kpi .rotulo { font-size: 12px; }
+  .g-4 .chip-icone, .grade.g-3[style] .chip-icone { width: 32px; height: 32px; }
+  .grafico { height: 230px; }
+  .grafico.alto { height: 260px; }
+  .item { flex-wrap: wrap; }
+  .item .num[style] { min-width: 0 !important; }
+
+  /* Tabelas viram cartões */
+  .tabela-barra { gap: 6px; }
+  .campo-busca { min-width: 0; flex: 1 1 100%; font-size: 16px; }
+  .tabela-barra select { flex: 1; font-size: 15px; }
+  .tabela-scroll { overflow: visible; }
+  table.tabela, .tabela tbody, .tabela tr, .tabela td, .tabela tfoot { display: block; width: 100%; }
+  .tabela thead { display: none; }
+  .tabela tbody tr {
+    display: flex; flex-direction: column;
+    background: var(--card-2); border-radius: 18px; padding: 10px 14px; margin-bottom: 8px;
+  }
+  .tabela tbody tr:hover td { background: none; }
+  .tabela td {
+    border: 0; padding: 5px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: right;
+  }
+  .tabela td > * { text-align: right; }
+  .tabela td::before {
+    content: attr(data-rotulo); color: var(--muted); font-size: 12px; text-align: left; flex-shrink: 0;
+  }
+  .tabela td[data-rotulo=""]::before { display: none; }
+  /* Descrição vira o título do cartão */
+  .tabela td[data-rotulo="Descrição"] { order: -1; display: block; text-align: left; font-size: 15px; padding-bottom: 6px; }
+  .tabela td[data-rotulo="Descrição"] > * { text-align: left; }
+  .tabela td[data-rotulo="Descrição"]::before { display: none; }
+  .tabela td[data-rotulo=""] { justify-content: flex-end; padding-top: 8px; }
+  .tabela td.tabela-vazia { display: block; text-align: center; }
+  .tabela td.tabela-vazia::before { display: none; }
+  .tabela .acoes { gap: 10px; }
+  .tabela .btn-icone { width: 40px; height: 40px; }
+  .tabela tfoot tr { display: flex; justify-content: space-between; padding: 10px 14px; font-weight: 600; }
+  .tabela tfoot td { display: inline; width: auto; padding: 0; border: 0; }
+  .tabela tfoot td::before { display: none; }
+
+  /* Modal vira painel que sobe de baixo */
+  .overlay { place-items: end center; padding: 0; }
+  .modal {
+    width: 100%; border-radius: 26px 26px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom));
+    max-height: calc(100vh - env(safe-area-inset-top) - 20px); max-height: calc(100dvh - env(safe-area-inset-top) - 20px);
+    animation: subir .2s ease-out;
+  }
+  .modal.largo { width: 100%; }
+  .modal h2 { font-size: 21px; margin-bottom: 14px; }
+  .form { gap: 12px; }
+  .campo.meia { grid-column: span 2; }
+  .campo input, .campo select, .campo textarea { font-size: 16px; height: 48px; }
+  .campo textarea { height: 80px; }
+  .modal-acoes .btn { flex: 1; height: 48px; }
+  .segmentado button { height: 40px; }
+
+  .btn, .pilula { min-height: 42px; }
+  .pilulas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pilula { flex-shrink: 0; }
+
+  .toasts {
+    left: 12px; right: 12px; bottom: auto; top: calc(env(safe-area-inset-top) + 10px); align-items: center;
+  }
+  .toast { max-width: 100%; }
+  .faixa-alerta { border-radius: 18px; padding: 12px 14px; font-size: 13px; }
+}
+@keyframes subir { from { transform: translateY(40px); opacity: 0; } }
+@media (max-width: 820px) {
+  /* Período dos relatórios: duas datas lado a lado, botões embaixo */
+  form[data-periodo] { flex-wrap: wrap; width: 100%; gap: 8px; }
+  form[data-periodo] .campo { flex: 1 1 120px; min-width: 0; }
+  form[data-periodo] .campo input { width: 100%; min-width: 0; padding: 0 10px; }
+  form[data-periodo] .btn { flex: 1 1 140px; }
+  .pilulas { width: 100%; }
+}

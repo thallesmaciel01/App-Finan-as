@@ -1,0 +1,9 @@
+{
+  "name": "financas-app-mobile",
+  "private": true,
+  "description": "Versão para iPhone (PWA) do Finanças Pessoais.",
+  "scripts": {
+    "build": "esbuild src/navegador.js --bundle --format=iife --target=safari15 --outfile=js/backend.js"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

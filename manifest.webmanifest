@@ -1,14 +1,14 @@
 {
-  "name": "Minhas Finanças",
+  "name": "Finanças Pessoais",
   "short_name": "Finanças",
-  "description": "Controle de receitas, despesas e orçamentos, funcionando offline.",
+  "description": "Receitas e despesas fixas em um só lugar. Funciona offline; os dados ficam no aparelho.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f6f8",
-  "theme_color": "#0d9488",
+  "background_color": "#eceee9",
+  "theme_color": "#161816",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },

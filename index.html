@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Minhas Finanças</title>
+  <meta name="theme-color" content="#0d9488">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Finanças">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <button class="mes-nav" id="mesAnterior" aria-label="Mês anterior">‹</button>
+    <h1 id="mesTitulo">—</h1>
+    <button class="mes-nav" id="mesProximo" aria-label="Próximo mês">›</button>
+  </header>
+
+  <main>
+    <!-- RESUMO -->
+    <section id="tela-resumo" class="tela ativa">
+      <div class="cartao saldo">
+        <span class="rotulo">Saldo do mês</span>
+        <strong id="saldoMes">R$ 0,00</strong>
+        <div class="linha-resumo">
+          <div><span class="rotulo">Receitas</span><b id="totalReceitas" class="pos">R$ 0,00</b></div>
+          <div><span class="rotulo">Despesas</span><b id="totalDespesas" class="neg">R$ 0,00</b></div>
+        </div>
+        <span class="rotulo pequeno">Saldo acumulado: <b id="saldoGeral">R$ 0,00</b></span>
+      </div>
+
+      <div class="cartao">
+        <h2>Despesas por categoria</h2>
+        <div id="graficoPizza" class="grafico-pizza"></div>
+      </div>
+
+      <div class="cartao">
+        <h2>Últimos 6 meses</h2>
+        <div id="graficoBarras"></div>
+      </div>
+
+      <div class="cartao">
+        <h2>Orçamentos do mês</h2>
+        <div id="resumoOrcamentos"></div>
+      </div>
+    </section>
+
+    <!-- LANÇAMENTOS -->
+    <section id="tela-lancamentos" class="tela">
+      <div class="filtros">
+        <input type="search" id="busca" placeholder="Buscar descrição…" aria-label="Buscar">
+        <select id="filtroTipo" aria-label="Filtrar tipo">
+          <option value="">Todos</option>
+          <option value="despesa">Despesas</option>
+          <option value="receita">Receitas</option>
+        </select>
+      </div>
+      <div id="listaLancamentos"></div>
+    </section>
+
+    <!-- ORÇAMENTOS -->
+    <section id="tela-orcamentos" class="tela">
+      <div class="cartao">
+        <h2>Limite mensal por categoria</h2>
+        <p class="ajuda">Defina quanto quer gastar por mês em cada categoria. Deixe em branco para não ter limite.</p>
+        <div id="listaOrcamentos"></div>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="tela-ajustes" class="tela">
+      <div class="cartao">
+        <h2>Categorias</h2>
+        <div id="listaCategorias"></div>
+        <form id="formCategoria" class="linha-form">
+          <input id="novaCategoriaNome" placeholder="Nova categoria" required maxlength="30">
+          <select id="novaCategoriaTipo">
+            <option value="despesa">Despesa</option>
+            <option value="receita">Receita</option>
+          </select>
+          <button class="btn">Adicionar</button>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <h2>Backup</h2>
+        <p class="ajuda">Seus dados ficam só neste aparelho. Exporte um backup de vez em quando e guarde no app Arquivos ou no iCloud Drive.</p>
+        <div class="botoes">
+          <button class="btn" id="btnExportar">Exportar backup</button>
+          <label class="btn secundario">Importar backup
+            <input type="file" id="inputImportar" accept="application/json,.json" hidden>
+          </label>
+          <button class="btn secundario" id="btnCsv">Exportar planilha (CSV)</button>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2>Zona de perigo</h2>
+        <button class="btn perigo" id="btnApagarTudo">Apagar todos os dados</button>
+      </div>
+      <p class="versao">Minhas Finanças · v1.0</p>
+    </section>
+  </main>
+
+  <button class="fab" id="btnNovo" aria-label="Novo lançamento">+</button>
+
+  <nav class="abas">
+    <button data-tela="resumo" class="ativa"><span>📊</span>Resumo</button>
+    <button data-tela="lancamentos"><span>📋</span>Lançamentos</button>
+    <button data-tela="orcamentos"><span>🎯</span>Orçamentos</button>
+    <button data-tela="ajustes"><span>⚙️</span>Ajustes</button>
+  </nav>
+
+  <!-- MODAL DE LANÇAMENTO -->
+  <dialog id="modal">
+    <form id="formLancamento" method="dialog">
+      <h2 id="modalTitulo">Novo lançamento</h2>
+      <div class="tipo-toggle">
+        <input type="radio" name="tipo" id="tipoDespesa" value="despesa" checked>
+        <label for="tipoDespesa">Despesa</label>
+        <input type="radio" name="tipo" id="tipoReceita" value="receita">
+        <label for="tipoReceita">Receita</label>
+      </div>
+      <label>Valor (R$)
+        <input id="campoValor" inputmode="decimal" placeholder="0,00" required autocomplete="off">
+      </label>
+      <label>Descrição
+        <input id="campoDescricao" maxlength="60" placeholder="Ex.: Mercado" autocomplete="off">
+      </label>
+      <label>Categoria
+        <select id="campoCategoria" required></select>
+      </label>
+      <label>Data
+        <input type="date" id="campoData" required>
+      </label>
+      <label class="check"><input type="checkbox" id="campoRepetir"> Repetir nos próximos
+        <input type="number" id="campoRepeticoes" min="1" max="36" value="11" aria-label="Quantidade de meses"> meses
+      </label>
+      <div class="botoes">
+        <button type="button" class="btn perigo" id="btnExcluir" hidden>Excluir</button>
+        <button type="button" class="btn secundario" id="btnCancelar">Cancelar</button>
+        <button type="submit" class="btn" id="btnSalvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" class="aviso" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
